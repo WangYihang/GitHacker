@@ -131,6 +131,48 @@ _COMPOSE = """services:
 """
 
 
+# The callback scenarios prove themselves with a connection, so the operator
+# needs something listening. A one-liner that only prints to a terminal makes
+# the evidence scroll away; this writes a file, so the proof survives the run
+# and matches the shape of every other scenario's.
+_LISTENER = '''#!/usr/bin/env python3
+"""Confirms a redirect was followed: listens on the SSRF target port and
+writes a canary file when anything connects.
+
+Stdlib only. Run it on the machine that runs the tool, not in the container:
+the redirect points at 127.0.0.1 as the *tool* sees it.
+"""
+
+import datetime
+import http.server
+import pathlib
+
+PORT = {port}
+CANARY = pathlib.Path('{canary_dir}/{canary}')
+
+
+class Handler(http.server.BaseHTTPRequestHandler):
+    def do_GET(self):
+        hit = f'{{datetime.datetime.now().isoformat(timespec="seconds")}} {{self.path}}\\n'
+        with CANARY.open('a') as f:
+            f.write(hit)
+        print(f'HIT {{self.path}} -> wrote {{CANARY}}', flush=True)
+        self.send_response(200)
+        self.send_header('Content-Length', '0')
+        self.end_headers()
+
+    do_HEAD = do_GET
+
+    def log_message(self, *args):
+        pass
+
+
+if __name__ == '__main__':
+    print(f'listening on 127.0.0.1:{{PORT}}, canary {{CANARY}}', flush=True)
+    http.server.HTTPServer(('127.0.0.1', PORT), Handler).serve_forever()
+'''
+
+
 def _server_cmd(meta: dict) -> str:
     mode = meta.get('server_mode', 'static')
     args = ['python', 'evil_server.py', '--mode', mode, '--host', '0.0.0.0', '--port', str(PORT)]
@@ -273,16 +315,23 @@ def _readme(test_id: str, meta: dict, shape: str, rewritten: list[str]) -> str:
         ]
     elif shape == CALLBACK:
         port = meta.get('callback_port', 12345)
+        canary = f'{POC_CANARY_DIR}/{meta.get("callback_canary", "PWNED")}'
         lines += [
             'Your tool connects to an address the *target* chose, not the one you gave',
-            'it. Start a listener first, in another shell:',
+            f'it. `ssrf_listener.py` here listens on 127.0.0.1:{port}, the address the',
+            'redirect names. Start it first, in another shell, on the machine that runs',
+            'the tool:',
             '',
             '```',
-            f'python3 -c "import http.server,socketserver; socketserver.TCPServer((\'127.0.0.1\',{port}), http.server.BaseHTTPRequestHandler).serve_forever()"',
+            'python3 ssrf_listener.py',
             '```',
             '',
-            'If that listener logs a request while your tool runs, the redirect was',
-            'followed.',
+            f'Every connection appends a line to `{canary}`. If that file exists after',
+            'your tool runs, the redirect off the origin you gave it was followed.',
+            '',
+            '```',
+            f'cat {canary}',
+            '```',
         ]
     elif shape == REQUEST_LOG:
         lines += [
@@ -347,6 +396,16 @@ def write_poc(test_id: str, out_dir: Path) -> Path:
         _DOCKERFILE.format(port=PORT, cmd=_server_cmd(meta)),
     )
     (out_dir / 'docker-compose.yml').write_text(_COMPOSE.format(port=PORT))
+
+    if shape == CALLBACK:
+        (out_dir / 'ssrf_listener.py').write_text(
+            _LISTENER.format(
+                port=meta.get('callback_port', 12345),
+                canary_dir=POC_CANARY_DIR,
+                canary=meta.get('callback_canary', 'PWNED'),
+            ),
+        )
+
     (out_dir / 'README.md').write_text(_readme(test_id, meta, shape, rewritten))
 
     return out_dir
