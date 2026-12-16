@@ -28,7 +28,6 @@
 [label]
 dumpall = "Tool A"
 dvcs-ripper = "Tool B"
-git-dumper = "Tool C"
 githack = "Tool D"
 gittools = "Tool E"
 rbozburun-git-hacker = "Tool F"
