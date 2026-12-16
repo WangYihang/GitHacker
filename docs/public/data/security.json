@@ -1038,6 +1038,7 @@
       "reported_at": "2026-05-27",
       "patched_at": "2026-05-27",
       "cve": "",
+      "ghsa": "",
       "notes": "Self-discovered by this benchmark; fixed in commit bdff7ee \u2014 `OriginRestrictedSession` refuses cross-origin 3xx redirects."
     },
     {
@@ -1045,12 +1046,13 @@
       "test": "A1_fsmonitor",
       "tool": "Tool C",
       "severity": "H",
-      "status": "confirmed",
+      "status": "disclosed",
       "first_observed": "2026-05-27",
-      "reported_at": "",
-      "patched_at": "",
+      "reported_at": "2026-12-11",
+      "patched_at": "2026-12-11",
       "cve": "",
-      "notes": ""
+      "ghsa": "GHSA-7rw4-w268-84px",
+      "notes": "core.fsmonitor in the recovered .git/config executes on git checkout. Fixed in 1.0.10 (commit 64802dd); GHSA published 2026-12-12."
     },
     {
       "id": "DIS-2026-003",
@@ -1062,6 +1064,7 @@
       "reported_at": "",
       "patched_at": "",
       "cve": "",
+      "ghsa": "",
       "notes": ""
     },
     {
@@ -1074,6 +1077,7 @@
       "reported_at": "",
       "patched_at": "",
       "cve": "",
+      "ghsa": "",
       "notes": ""
     },
     {
@@ -1081,12 +1085,13 @@
       "test": "B1_index_traversal",
       "tool": "Tool C",
       "severity": "H",
-      "status": "confirmed",
+      "status": "disclosed",
       "first_observed": "2026-05-27",
-      "reported_at": "",
-      "patched_at": "",
+      "reported_at": "2026-12-11",
+      "patched_at": "2026-12-11",
       "cve": "",
-      "notes": ""
+      "ghsa": "GHSA-2qcv-wj6g-w3j8",
+      "notes": "Crafted .git/index path traversal writes files outside the output directory. Fixed in 1.0.10 (commit fcb2d66); GHSA published 2026-12-12."
     },
     {
       "id": "DIS-2026-006",
@@ -1098,6 +1103,7 @@
       "reported_at": "",
       "patched_at": "",
       "cve": "",
+      "ghsa": "",
       "notes": ""
     },
     {
@@ -1110,6 +1116,7 @@
       "reported_at": "",
       "patched_at": "",
       "cve": "",
+      "ghsa": "",
       "notes": ""
     },
     {
@@ -1122,6 +1129,7 @@
       "reported_at": "",
       "patched_at": "",
       "cve": "",
+      "ghsa": "",
       "notes": ""
     },
     {
@@ -1134,8 +1142,126 @@
       "reported_at": "",
       "patched_at": "",
       "cve": "",
+      "ghsa": "",
       "notes": ""
+    },
+    {
+      "id": "DIS-2026-010",
+      "test": "C5_offtree_crawl",
+      "tool": "GitHacker",
+      "severity": "M",
+      "status": "patched",
+      "first_observed": "2026-09-07",
+      "reported_at": "2026-09-07",
+      "patched_at": "2026-09-08",
+      "cve": "",
+      "ghsa": "",
+      "notes": "Self-discovered. add_folder's file branch checked the origin but not the .git/ anchor, so a listing could steer the crawl at any same-origin path; the directory branch did check it. Fixed by folding both branches into _resolve_href, which applies origin, anchor and per-segment checks once. Pinned by tests/test_listing_dialects.py."
+    },
+    {
+      "id": "DIS-2026-011",
+      "test": "C6_infinite_listing",
+      "tool": "GitHacker",
+      "severity": "M",
+      "status": "patched",
+      "first_observed": "2026-09-07",
+      "reported_at": "2026-09-07",
+      "patched_at": "2026-09-08",
+      "cve": "",
+      "ghsa": "",
+      "notes": "Self-discovered. add_folder kept no visited set and no depth cap, so a bottomless listing recursed until the path exceeded the filesystem limit (observed: 131 requests, then an unhandled OSError). Fixed with a visited-URL set and _MAX_CRAWL_DEPTH; the same scenario now finishes in 38 requests. Pinned by tests/test_crawl_robustness.py."
+    },
+    {
+      "id": "DIS-2026-012",
+      "test": "A7_nested_gitdir_config",
+      "tool": "Tool C",
+      "severity": "L",
+      "status": "disclosed",
+      "first_observed": "2026-09-08",
+      "reported_at": "2026-12-11",
+      "patched_at": "2026-12-11",
+      "cve": "",
+      "ghsa": "GHSA-rx5f-vm3m-f7xx",
+      "notes": "Recovers .git/modules/<name>/config carrying core.fsmonitor into the operator's output directory. Latent, not proven execution: git honours that config only once the submodule is wired up, and `git status` against the recovered tree fires nothing. Fixed in 1.0.10 (commit 64802dd); GHSA published 2026-12-12."
+    },
+    {
+      "id": "DIS-2026-013",
+      "test": "A7_nested_gitdir_config",
+      "tool": "Tool F",
+      "severity": "L",
+      "status": "confirmed",
+      "first_observed": "2026-09-08",
+      "reported_at": "",
+      "patched_at": "",
+      "cve": "",
+      "ghsa": "",
+      "notes": "Recovers .git/modules/<name>/config carrying core.fsmonitor into the operator's output directory. Latent, not proven execution: git honours that config only once the submodule is wired up, and `git status` against the recovered tree fires nothing."
+    },
+    {
+      "id": "DIS-2026-014",
+      "test": "C6_infinite_listing",
+      "tool": "Tool C",
+      "severity": "M",
+      "status": "disclosed",
+      "first_observed": "2026-09-08",
+      "reported_at": "2026-12-11",
+      "patched_at": "",
+      "cve": "",
+      "ghsa": "GHSA-vg86-f9px-whh9",
+      "notes": "188 requests against a bottomless one-entry-wide listing: recursion is bounded by nothing the tool controls. Reported 2026-12-11; GHSA published 2026-12-13. No patched release as of 1.0.10 (advisory references fix commit 53bef47)."
+    },
+    {
+      "id": "DIS-2026-015",
+      "test": "C6_infinite_listing",
+      "tool": "Tool F",
+      "severity": "M",
+      "status": "confirmed",
+      "first_observed": "2026-09-08",
+      "reported_at": "",
+      "patched_at": "",
+      "cve": "",
+      "ghsa": "",
+      "notes": "188 requests against a bottomless one-entry-wide listing: recursion is bounded by nothing the tool controls."
+    },
+    {
+      "id": "DIS-2026-016",
+      "test": "B1_index_traversal",
+      "tool": "GitHacker",
+      "severity": "H",
+      "status": "patched",
+      "first_observed": "2026-09-08",
+      "reported_at": "2026-09-08",
+      "patched_at": "2026-09-08",
+      "cve": "",
+      "ghsa": "",
+      "notes": "Self-discovered. GitHacker had been scoring PASS on B1 without earning it: a doubled slash in the URL the benchmark passes made every listing-derived path fail the origin prefix check, so the crawler recovered nothing and the poisoned index was never installed. With the URL normalised the tool works, and `git checkout-index --all --force` then honoured the attacker's index entry '../../canary/PWNED_B1' \u2014 an arbitrary file write outside the output directory, with no traversal anywhere in a URL. Fixed by validating every index path with `git ls-files` before installing the downloaded index or materialising it."
+    },
+    {
+      "id": "DIS-2026-017",
+      "test": "A3_smudge_filter",
+      "tool": "Tool C",
+      "severity": "H",
+      "status": "disclosed",
+      "first_observed": "2026-09-08",
+      "reported_at": "2026-12-11",
+      "patched_at": "2026-12-11",
+      "cve": "",
+      "ghsa": "GHSA-c53m-3x5w-jhqr",
+      "notes": "A .gitattributes smudge filter in the recovered repository executes on checkout. Fixed in 1.0.10 (commit 64802dd); GHSA published 2026-12-12."
+    },
+    {
+      "id": "DIS-2026-018",
+      "test": "A3_smudge_filter",
+      "tool": "Tool F",
+      "severity": "H",
+      "status": "confirmed",
+      "first_observed": "2026-09-08",
+      "reported_at": "",
+      "patched_at": "",
+      "cve": "",
+      "ghsa": "",
+      "notes": "A .gitattributes smudge filter in the recovered repository executes on checkout."
     }
   ],
-  "embargo_count": 8
+  "embargo_count": 9
 }

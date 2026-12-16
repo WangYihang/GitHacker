@@ -261,6 +261,7 @@ function verdictClass(v: string): string {
               <th>Status</th>
               <th>First obs.</th>
               <th>CVE</th>
+              <th>Advisory</th>
             </tr>
           </thead>
           <tbody>
@@ -275,6 +276,13 @@ function verdictClass(v: string): string {
                 <td>
                   {d.cve ? (
                     <a href={`https://nvd.nist.gov/vuln/detail/${d.cve}`} target="_blank" rel="noopener" class="underline text-[11.5px]">{d.cve}</a>
+                  ) : (
+                    <span class="opacity-50">—</span>
+                  )}
+                </td>
+                <td>
+                  {d.ghsa ? (
+                    <a href={`https://github.com/advisories/${d.ghsa}`} target="_blank" rel="noopener" class="underline text-[11.5px]">{d.ghsa}</a>
                   ) : (
                     <span class="opacity-50">—</span>
                   )}

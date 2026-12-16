@@ -628,6 +628,11 @@ def redact_for_publication(report: SecurityReport | dict, disclosures: dict) -> 
 
     out = report.to_dict() if isinstance(report, SecurityReport) else report
 
+    # Real display names, captured before the remap below overwrites
+    # out['tools'] with anonymous labels.  Used as the fallback for a
+    # finding whose tool has left the [label] table (i.e. disclosed).
+    tool_names = {tid: (tool or {}).get('name', tid) for tid, tool in out['tools'].items()}
+
     # Remap tool identifiers so the dashboard's per-tool columns and the
     # results dicts inside each test agree.
     id_map: dict[str, str] = {}
@@ -667,7 +672,7 @@ def redact_for_publication(report: SecurityReport | dict, disclosures: dict) -> 
         if f.get('status') == PRE_DISCLOSURE_STATUS:
             pending_count += 1
         tid = f.get('tool', '')
-        public_label = 'GitHacker' if tid == 'githacker' else labels.get(tid, 'Unknown')
+        public_label = 'GitHacker' if tid == 'githacker' else labels.get(tid, tool_names.get(tid, tid))
         public_findings.append(
             {
                 'id': f.get('id', ''),
@@ -679,6 +684,7 @@ def redact_for_publication(report: SecurityReport | dict, disclosures: dict) -> 
                 'reported_at': f.get('reported_at', ''),
                 'patched_at': f.get('patched_at', ''),
                 'cve': f.get('cve', ''),
+                'ghsa': f.get('ghsa', ''),
                 'notes': f.get('notes', ''),
             }
         )

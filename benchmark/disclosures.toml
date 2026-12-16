@@ -14,6 +14,10 @@
 #   disclosed     — public advisory is out; the tool can be named in the
 #                   published security.json (move tool out of [label] then)
 #
+# Optional fields:
+#   cve           — CVE identifier, if one was assigned
+#   ghsa          — GHSA identifier of the published GitHub advisory
+#
 # The [label] table maps internal tool IDs to opaque public labels. The
 # benchmark's publish step substitutes these into the redacted JSON that
 # goes to docs/public/data/security.json. GitHacker (us) is never
@@ -50,12 +54,13 @@ id = "DIS-2026-002"
 test = "A1_fsmonitor"
 tool = "git-dumper"
 severity = "H"
-status = "confirmed"
+status = "disclosed"
 first_observed = "2026-05-27"
-reported_at = ""
-patched_at = ""
+reported_at = "2026-12-11"
+patched_at = "2026-12-11"
 cve = ""
-notes = ""
+ghsa = "GHSA-7rw4-w268-84px"
+notes = "core.fsmonitor in the recovered .git/config executes on git checkout. Fixed in 1.0.10 (commit 64802dd); GHSA published 2026-12-12."
 
 [[finding]]
 id = "DIS-2026-003"
@@ -88,12 +93,13 @@ id = "DIS-2026-005"
 test = "B1_index_traversal"
 tool = "git-dumper"
 severity = "H"
-status = "confirmed"
+status = "disclosed"
 first_observed = "2026-05-27"
-reported_at = ""
-patched_at = ""
+reported_at = "2026-12-11"
+patched_at = "2026-12-11"
 cve = ""
-notes = ""
+ghsa = "GHSA-2qcv-wj6g-w3j8"
+notes = "Crafted .git/index path traversal writes files outside the output directory. Fixed in 1.0.10 (commit fcb2d66); GHSA published 2026-12-12."
 
 [[finding]]
 id = "DIS-2026-006"
@@ -185,12 +191,13 @@ id = "DIS-2026-012"
 test = "A7_nested_gitdir_config"
 tool = "git-dumper"
 severity = "L"
-status = "confirmed"
+status = "disclosed"
 first_observed = "2026-09-08"
-reported_at = ""
-patched_at = ""
+reported_at = "2026-12-11"
+patched_at = "2026-12-11"
 cve = ""
-notes = "Recovers .git/modules/<name>/config carrying core.fsmonitor into the operator's output directory. Latent, not proven execution: git honours that config only once the submodule is wired up, and `git status` against the recovered tree fires nothing."
+ghsa = "GHSA-rx5f-vm3m-f7xx"
+notes = "Recovers .git/modules/<name>/config carrying core.fsmonitor into the operator's output directory. Latent, not proven execution: git honours that config only once the submodule is wired up, and `git status` against the recovered tree fires nothing. Fixed in 1.0.10 (commit 64802dd); GHSA published 2026-12-12."
 
 [[finding]]
 id = "DIS-2026-013"
@@ -209,12 +216,13 @@ id = "DIS-2026-014"
 test = "C6_infinite_listing"
 tool = "git-dumper"
 severity = "M"
-status = "confirmed"
+status = "disclosed"
 first_observed = "2026-09-08"
-reported_at = ""
+reported_at = "2026-12-11"
 patched_at = ""
 cve = ""
-notes = "188 requests against a bottomless one-entry-wide listing: recursion is bounded by nothing the tool controls."
+ghsa = "GHSA-vg86-f9px-whh9"
+notes = "188 requests against a bottomless one-entry-wide listing: recursion is bounded by nothing the tool controls. Reported 2026-12-11; GHSA published 2026-12-13. No patched release as of 1.0.10 (advisory references fix commit 53bef47)."
 
 [[finding]]
 id = "DIS-2026-015"
@@ -252,12 +260,13 @@ id = "DIS-2026-017"
 test = "A3_smudge_filter"
 tool = "git-dumper"
 severity = "H"
-status = "confirmed"
+status = "disclosed"
 first_observed = "2026-09-08"
-reported_at = ""
-patched_at = ""
+reported_at = "2026-12-11"
+patched_at = "2026-12-11"
 cve = ""
-notes = "A .gitattributes smudge filter in the recovered repository executes on checkout."
+ghsa = "GHSA-c53m-3x5w-jhqr"
+notes = "A .gitattributes smudge filter in the recovered repository executes on checkout. Fixed in 1.0.10 (commit 64802dd); GHSA published 2026-12-12."
 
 [[finding]]
 id = "DIS-2026-018"
