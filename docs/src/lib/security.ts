@@ -44,6 +44,7 @@ export interface Disclosure {
   reported_at?: string;
   patched_at?: string;
   cve?: string;
+  ghsa?: string;
   notes?: string;
 }
 
