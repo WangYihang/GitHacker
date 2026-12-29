@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: If you use this software, please cite it as below.
+type: software
+title: GitHacker
+abstract: "A .git folder exploiting tool that is able to restore the entire Git repository, including stash, common branches and common tags."
+authors:
+  - family-names: Wang
+    given-names: Yihang
+  - name: GitHacker contributors
+date-released: "2017-04-07"
+repository-code: https://github.com/WangYihang/GitHacker
+url: https://githacker.pages.dev/
