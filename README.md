@@ -2,19 +2,19 @@
 
 [![PyPI version](https://badge.fury.io/py/GitHacker.svg)](https://badge.fury.io/py/GitHacker)
 [![PyPI downloads](https://img.shields.io/pypi/dm/githacker.svg)](https://pypistats.org/packages/githacker)
-[![Site](https://img.shields.io/badge/site-githacker.pages.dev-1c1b18)](https://githacker.pages.dev)
+[![Site](https://img.shields.io/badge/site-githacker.overflow.host-1c1b18)](https://githacker.overflow.host)
 
 A multi-threaded `.git` folder exploitation tool. Reconstructs the
 target repository in full — source code, commit history, branches,
 stashes, remotes, tags — even when `DirectoryListings` is disabled, by
 brute-forcing well-known refs.
 
-The accompanying research site at **<https://githacker.pages.dev>**
+The accompanying research site at **<https://githacker.overflow.host>**
 publishes:
 
-- A reproducible **[Benchmark](https://githacker.pages.dev/benchmark)** against six other pillagers (GitTools, dvcs-ripper, GitHack, git-dumper, dumpall, rbozburun/git-hacker) across six web-server scenarios.
-- An adversarial **[Security suite](https://githacker.pages.dev/security)** that runs every tool against malicious `.git/` directories and tracks coordinated disclosure of findings.
-- **[Methodology](https://githacker.pages.dev/methodology)** and **[Reproduce](https://githacker.pages.dev/reproduce)** pages with every detail needed to re-run the harness locally.
+- A reproducible **[Benchmark](https://githacker.overflow.host/benchmark)** against six other pillagers (GitTools, dvcs-ripper, GitHack, git-dumper, dumpall, rbozburun/git-hacker) across six web-server scenarios.
+- An adversarial **[Security suite](https://githacker.overflow.host/security)** that runs every tool against malicious `.git/` directories and tracks coordinated disclosure of findings.
+- **[Methodology](https://githacker.overflow.host/methodology)** and **[Reproduce](https://githacker.overflow.host/reproduce)** pages with every detail needed to re-run the harness locally.
 
 ## Safety
 
@@ -31,7 +31,7 @@ docker run -v $(pwd)/results:/tmp/githacker/results \
   --output-folder /tmp/githacker/results
 ```
 
-The [Security page](https://githacker.pages.dev/security) tracks both
+The [Security page](https://githacker.overflow.host/security) tracks both
 GitHacker's own hardening history and pre-disclosure findings against
 other pillagers.
 
@@ -80,7 +80,7 @@ Requirements: `git >= 2.11.0`, Python 3.10+.
 
 Side-by-side results live on the dashboard so the table doesn't drift
 out of sync with reality:
-**<https://githacker.pages.dev/benchmark>**.
+**<https://githacker.overflow.host/benchmark>**.
 
 The benchmark regenerates on every benchmark run (weekly via GitHub
 Actions, and on demand). At the time of writing, GitHacker is the only
@@ -114,7 +114,7 @@ python -m benchmark poc <id>   # write a self-contained PoC to attach to a discl
 
 Both write JSON into `docs/public/data/`; the docs site picks them up
 on its next build. Full harness design:
-**<https://githacker.pages.dev/methodology>**.
+**<https://githacker.overflow.host/methodology>**.
 
 ## Demo
 
