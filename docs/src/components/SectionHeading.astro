@@ -18,6 +18,6 @@ const { n, id, sub = false } = Astro.props;
 const Tag = sub ? 'h3' : 'h2';
 ---
 <Tag id={id} class:list={['mt-9 mb-3', sub ? 'text-[17px]' : 'text-[20px]']}>
-  <span class="opacity-60 mr-2 tabular-nums">§{n}.</span>
+  <span class="opacity-60 mr-1 tabular-nums">§{n}.</span>
   <slot />
 </Tag>

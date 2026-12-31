@@ -22,6 +22,6 @@ const barColor: Record<string, string> = {
   class="my-5 pl-4 py-2 text-[13.5px] leading-relaxed"
   style={`border-left: 2px solid ${barColor[kind]}`}
 >
-  {title && <span class="font-semibold mr-1">{title}</span>}
+  {title && <span class="font-semibold">{title}</span>}
   <slot />
 </aside>
