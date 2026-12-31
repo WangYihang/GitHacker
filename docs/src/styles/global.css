@@ -207,9 +207,11 @@
     border-bottom: 1px solid var(--rule-soft);
     background: color-mix(in srgb, var(--paper) 95%, transparent);
     backdrop-filter: blur(8px);
-    position: sticky;
-    top: 0;
     z-index: 50;
+  }
+  /* On phones the bar is several rows tall, so it scrolls with the page. */
+  @media (width >= 48rem) {
+    .nav-bar { position: sticky; top: 0; }
   }
   .site-footer {
     border-top: 1px solid var(--rule-soft);

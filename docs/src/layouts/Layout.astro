@@ -51,9 +51,10 @@ const navLinks: Array<{ href: string; label: string; match: (p: string) => boole
   </head>
   <body class="min-h-screen flex flex-col">
     <nav class="nav-bar">
-      <div class="max-w-[820px] mx-auto px-6 h-12 flex items-center justify-between">
+      <div class="max-w-[820px] mx-auto px-6 py-2.5 flex flex-wrap items-center justify-between gap-y-1.5 md:h-12 md:py-0 md:flex-nowrap">
         <a href="/" class="text-sm font-semibold tracking-tight smallcaps">GitHacker</a>
-        <div class="flex items-center gap-5 text-[13px]">
+        <!-- Below md the links take their own row under the site name. -->
+        <div class="order-last w-full grid grid-cols-3 gap-x-5 gap-y-0.5 min-[520px]:flex text-[13px] md:order-none md:w-auto md:ml-auto md:items-center">
           {navLinks.map((l) => (
             <a
               href={l.href}
@@ -71,8 +72,9 @@ const navLinks: Array<{ href: string; label: string; match: (p: string) => boole
             rel="noopener"
             class="opacity-60 hover:opacity-100 transition-opacity"
           >GitHub</a>
-
-          <span class="opacity-30">|</span>
+        </div>
+        <div class="flex items-center gap-5 -mr-1.5 text-[13px] md:mr-0 md:ml-5">
+          <span class="hidden md:inline opacity-30">|</span>
 
           <button id="lang-toggle" class="toggle-btn" title="切换语言 / Switch language">EN</button>
           <button id="theme-toggle" class="toggle-btn" title="Toggle theme">
